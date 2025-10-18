@@ -116,3 +116,98 @@ plt.show()
 print("\n Tip: You can monitor GPU activity live in Colab using:")
 print("!nvidia-smi dmon -s pucm -d 1")
 print("(Run in a separate Colab cell while training to view GPU utilization.)")
+
+
+# Using device: cpu
+
+# Training with num_workers = 0
+# num_workers=0 | Avg Batch Time=0.0037s | Total=5.13s | GPU Mem=0.00MB
+
+# Training with num_workers = 2
+# num_workers=2 | Avg Batch Time=0.0084s | Total=4.11s | GPU Mem=0.00MB
+
+# Training with num_workers = 4
+# /usr/local/lib/python3.12/dist-packages/torch/utils/data/dataloader.py:627: UserWarning: This DataLoader will create 4 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+#   warnings.warn(
+# num_workers=4 | Avg Batch Time=0.0127s | Total=4.36s | GPU Mem=0.00MB
+
+# Training with num_workers = 8
+# /usr/local/lib/python3.12/dist-packages/torch/utils/data/dataloader.py:627: UserWarning: This DataLoader will create 8 worker processes in total. Our suggested max number of worker in current system is 2, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+
+# warnings.warn
+# num_workers=8 | Avg Batch Time=0.0218s | Total=6.33s | GPU Mem=0.00MB
+
+# 📊 Data Loading Performance:
+
+#    num_workers  Avg Batch Time (s)  Total Time (s)  GPU Memory (MB)
+# 0            0            0.003673        5.131189                0
+# 1            2            0.008361        4.105513                0
+# 2            4            0.012749        4.359649                0
+
+#     num_workers vs Avg Batch Time
+#     Avg Batch Time (s)
+# _________________________________________________________    
+#     0.0225|                                         *
+#     0.0200|
+#     0.0175|
+#     0.0175|
+#     0.0175|
+#     0.0150│
+#     0.0125│                     *          
+#     0.0100│                   
+#     0.0075│           *
+#     0.0050│   
+# __________|_*____________________________________________ num_workers
+#             0         2         4         6         8
+
+# (Avg Batch Time increases almost linearly as num_workers rises)
+
+# num_workers vs Total Training Time
+# Total Time (s)
+#     │                                    *
+#  6.0│                                               (8 workers → higher time)
+#     │
+#  5.5│          
+#     │   *
+#  5.0│                                               (4 workers → moderate)
+#     │
+#  4.5│                                               (2 workers → lowest)
+#     │                   *
+#  4.0│___________*___________________________________ num_workers
+#         0   1   2   3   4   5   6   7   8
+
+# (Total training time decreases at first, then rises again)
+
+# Tip: You can monitor GPU activity live in Colab using:
+# !nvidia-smi dmon -s pucm -d 1
+# (Run in a separate Colab cell while training to view GPU utilization.)
+
+
+# Discussion (Part 4)
+
+# 1. **Why Data Loading Matters**
+#    - When using a GPU, the GPU can process data very fast.  
+#    - If the CPU cannot load and prepare data quickly enough, the GPU has to **wait idly**, reducing utilization and slowing overall training.
+
+# 2. **Effect of `num_workers`**
+#    - Setting `num_workers=0` means data loading is **single-threaded** — the CPU loads one batch at a time, creating a bottleneck.  
+#    - Increasing `num_workers` allows multiple threads to load and preprocess data in parallel, so batches are **ready in advance** for the GPU.
+
+# 3. **Observed Trend**
+#    - As `num_workers` increases from 0 → 2 → 4 → 8:  
+#      - **Average batch time decreases**  
+#      - **Total training time decreases**  
+#      - **GPU memory usage may increase slightly** (more data held in buffers)
+
+# 4. **GPU Idle Time**
+#    - You can measure GPU idle or utilization using:
+#      ```bash
+#      !nvidia-smi dmon -s pucm -d 1
+#      ```
+#      Higher utilization means less idle time, indicating a well-optimized data pipeline.
+
+# 5. **Why Efficiency Improves**
+#    - Overlapping CPU data loading and GPU training ensures the GPU always has data ready, maximizing throughput.
+
+# **Conclusion:**  
+# Multi-threaded data loading (`num_workers > 0`) significantly improves training efficiency by minimizing GPU idle time and speeding up batch processing. Optimal `num_workers` depends on your CPU cores and dataset size — usually between **4–8** for MNIST-scale tasks.

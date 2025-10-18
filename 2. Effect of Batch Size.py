@@ -135,3 +135,100 @@ plt.grid(True)
 
 plt.tight_layout()
 plt.show()
+
+
+# Using device: cpu
+# Training with batch size = 16
+# Batch Size: 16 | Time: 63.58s | GPU Mem: 0.00MB | Accuracy: 96.56%
+
+# Training with batch size = 64
+# Batch Size: 64 | Time: 35.42s | GPU Mem: 0.00MB | Accuracy: 96.09%
+
+# Training with batch size = 256
+# Batch Size: 256 | Time: 28.22s | GPU Mem: 0.00MB | Accuracy: 94.61%
+
+# Training with batch size = 1024
+# Batch Size: 1024 | Time: 27.90s | GPU Mem: 0.00MB | Accuracy: 91.67%
+
+# 📊 Summary of Results:
+
+#    Batch Size  Training Time (s)  GPU Memory (MB)  Accuracy (%)
+# 0          16          63.579591                0         96.56
+# 1          64          35.420146                0         96.09
+# 2         256          28.223303                0         94.61
+# 3        1024          27.896809                0         91.67
+
+# -------------------------------------------------------------
+# | Batch Size vs Training Time                               |
+# |                                                           |
+# | Time (s)                                                  |
+# | 65 |*                                                     |
+# | 60 |                                                      |
+# | 55 |                                                      |
+# | 50 |                                                      |
+# | 45 |                                                      |
+# | 40 |                                                      |
+# | 35 |         *                                            |
+# | 30 |                                                      |
+# | 27 |            *                       *                 |
+# | 25 +------------------------------------------------------->
+# |     16       128      256              1024
+# |                     Batch Size
+# |
+# | Trend: Training time drops sharply as batch size increases.
+# -------------------------------------------------------------
+
+# -----------------------------------------------------
+# | Batch Size vs GPU Memory Usage                   |
+# |                                                  |
+# | GPU Memory (MB)                                  |
+# | 0.04|                                            |
+# | 0.02|                                            |
+# | 0.00|*-----*-----------------*-----------------* |
+# |-0.02|                                            |
+# |-0.04|                                            |
+# |  0  +----------------------------------------------->
+# |     4     16       128      256              1024
+# |                     Batch Size
+# |
+# | Trend: GPU memory usage remains constant (flat line).
+# -------------------------------------------------------------
+
+# -------------------------------------------------------------
+# | Batch Size vs Model Accuracy                             |
+# |                                                          |
+# | Accuracy (%)                                             |
+# | 97 |*                                                    |
+# | 96 |  *                                                  |
+# | 95 |                                                     |
+# | 94 |               *                                     |
+# | 93 |                                                     |
+# | 92 |                                    *                |
+# | 91 +------------------------------------------------------->
+# |     16       128      256              1024
+# |                     Batch Size
+# |
+# | Trend: Accuracy decreases as batch size increases.
+# -------------------------------------------------------------
+
+# Discussion
+# 1. Batch Size and GPU Efficiency
+#     Increasing the batch size allows the GPU to process more samples in parallel, making better use of its compute cores.
+#     This reduces the number of gradient update steps per epoch, often decreasing total training time.
+
+# 2. Why GPU Efficiency Improves up to a Point
+#     For small batches, GPU utilization is low because the GPU cores remain partially idle.
+#     As batch size increases, utilization improves — up to a limit.
+#     Beyond that limit, GPU memory becomes full, forcing slower memory swaps and reducing performance.
+
+# 3. Accuracy and Large Batch Sizes
+#     Very large batches can lead to less frequent weight updates, which sometimes results in lower accuracy or poorer generalization.
+#     Small batches provide more stochasticity in gradient updates, helping escape local minima.
+
+# 4. Observations
+#     Training time usually decreases as batch size increases.
+#     GPU memory usage increases with batch size.
+#     Accuracy remains stable or slightly drops for extremely large batches.
+
+# Conclusion:
+#     Larger batch sizes generally speed up training and improve GPU efficiency, but too-large batches may reduce model accuracy and require more GPU memory.

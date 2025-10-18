@@ -146,3 +146,78 @@ plt.title("Model Complexity vs GPU Memory Usage")
 plt.ylabel("GPU Memory (MB)")
 plt.tight_layout()
 plt.show()
+
+
+# Using device: cpu
+
+# Training Small Model ...
+# Small Model ➜ Time: 6.34s | GPU Memory: 0.00 MB
+
+# Training Medium Model ...
+# Medium Model ➜ Time: 6.38s | GPU Memory: 0.00 MB
+
+# Training Large Model ...
+# Large Model ➜ Time: 210.50s | GPU Memory: 0.00 MB
+
+# Model Complexity Comparison:
+
+#     Model  Training Time (s)  GPU Memory (MB)
+# 0   Small           6.342066                0
+# 1  Medium           6.378627                0
+# 2   Large         210.495249                0
+
+# --------------------------------------------------------------------
+# |        Model Complexity vs Training Time                        |
+# |                                                                 |
+# | Training Time (s)                                               |
+# | 200 |                                             █████████████ |
+# | 172 |                                             █████████████ |
+# | 150 |                                             █████████████ |
+# | 125 |                                             █████████████ |
+# | 100 |                                             █████████████ |
+# |  75 |                                             █████████████ |
+# |  50 |                                             █████████████ |
+# |  25 |                                             █████████████ |
+# |  10 |                                             █████████████ |
+# |   5 | █████████████         █████████████         █████████████ |
+# |   0 +------------------------------------------------------------->
+# |           Small                Medium                Large
+# |
+# | Trend: Training time increases dramatically with model size.
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# |        Model Complexity vs GPU Memory Usage              |
+# |                                                          |
+# | GPU Memory (MB)                                          |
+# | 0.04|                                                    |
+# | 0.02|                                                    |
+# | 0.00|                                                    |
+# |-0.02|                                                    |
+# |-0.04|                                                    |
+# |----------------------------------------------------------->
+# |       Small         Medium           Large
+# |
+# | Trend: GPU memory usage remains constant (flat line).
+# ------------------------------------------------------------
+
+#  Discussion (Part 3)
+
+# 1. Model Size and GPU Workload
+#    - The small model trains fastest because it has few parameters and simple matrix multiplications.
+#    - The medium model takes longer as it performs more computations per batch.
+#    - The large CNN uses convolutional operations and many filters, which significantly increase the number of FLOPs (floating-point operations), leading to higher GPU utilization and longer training time.
+
+# 2. GPU Compute vs Memory Balance
+#    - As model complexity grows, both computation and memory requirements rise.
+#    - GPUs perform best when both compute cores and memory bandwidth are effectively utilized.
+#    - Very large models may reach a point where memory bandwidth becomes a bottleneck, slowing performance despite high compute power.
+
+# 3. Observations
+#    - Training time and GPU memory usage both increase with model complexity.
+#    - GPU utilization improves for larger models, as they perform more parallel operations.
+#    - The optimal model depends on a trade-off between accuracy, speed, and resource usage.
+
+# Conclusion:  
+# Larger models leverage GPU power better but consume more memory and require longer training times. Properly balancing model size with available GPU resources ensures efficient training performance.

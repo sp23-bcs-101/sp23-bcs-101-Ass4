@@ -117,3 +117,36 @@ plt.ylabel("Time (seconds)")
 plt.xlabel("Device")
 plt.grid(axis='y', linestyle='--', alpha=0.7)
 plt.show()
+
+
+# ✅ GPU Available: False
+# GPU Device: No GPU Found
+# 100%|██████████| 9.91M/9.91M [00:00<00:00, 36.4MB/s]
+# 100%|██████████| 28.9k/28.9k [00:00<00:00, 1.17MB/s]
+# 100%|██████████| 1.65M/1.65M [00:00<00:00, 9.83MB/s]
+# 100%|██████████| 4.54k/4.54k [00:00<00:00, 9.17MB/s]
+
+# Training on CPU ...
+# ✅ Epoch 1/2 complete
+# ✅ Epoch 2/2 complete
+# CPU Training Time: 38.41 seconds
+# ❌ GPU not available in this environment.
+
+# 📊 Summary of Results:
+
+#     Device      Training Time (s)     GPU Memory (MB)
+#      CPU            38.409077               0
+
+# CPU vs GPU Training Time (2 Epochs on MNIST)
+# Time (seconds)
+#     40 |█████████████████████████████████████
+#     35 |█████████████████████████████████████
+#     30 |█████████████████████████████████████
+#     25 |█████████████████████████████████████
+#     20 |█████████████████████████████████████
+#     15 |█████████████████████████████████████
+#     10 |█████████████████████████████████████
+#      5 |█████████████████████████████████████
+#     0 +---------------------------------------
+#                       CPU
+#                      Device
